@@ -1,15 +1,45 @@
 # DealSync: Agentic AI Shopping Assistant
 
-DealSync is a web app for finding and comparing products. It combines a FastAPI backend, a React frontend and a Groq-powered LangChain shopping assistant.
+> An AI shopping assistant that helps you search, compare and choose products, by text, voice or photo.
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white) ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white) ![LangChain](https://img.shields.io/badge/LangChain-Groq-1C3C3C)
+
+DealSync combines a FastAPI backend, a React frontend and a LangChain shopping agent running on Groq. It is a demo project: no payments are collected and nothing is bought from real retailers.
+
+**Live app:** https://dealsync-shopping-app.vercel.app/
+
+![DealSync dashboard](docs/screenshots/dashboard.png)
 
 ## Features
 
 - **Smart search:** describe what you want in plain language and get ranked offers
 - **Image search:** upload a photo to find matching products
 - **Product comparison:** compare products side by side
-- **Chat assistant:** ask shopping questions and manage your cart
+- **Chat assistant:** ask shopping questions by text or voice, and manage your cart
 - **Cart and orders:** add items and place demo orders
 - **Google sign-in:** session-based authentication
+
+## How it works
+
+```mermaid
+flowchart LR
+    U[User] --> F[React frontend]
+    F --> B[FastAPI backend]
+    B --> A[LangChain agent on Groq]
+    B --> D[(SQLite)]
+    A --> D
+    B --> G[Google OAuth]
+```
+
+## Screenshots
+
+| Home | AI Assistant |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![AI assistant](docs/screenshots/ai-assistant.png) |
+| **Shop by Image** | **Compare** |
+| ![Shop by image](docs/screenshots/shop-by-image.png) | ![Compare products](docs/screenshots/compare.png) |
+| **Cart** | **Demo order** |
+| ![Cart](docs/screenshots/cart.png) | ![Demo order confirmation](docs/screenshots/demo-order.png) |
 
 ## Tech stack
 
@@ -105,8 +135,8 @@ python -m unittest discover -s backend/tests
 ## Team
 
 - Ashish Kumar
+- Kumar Priyanshu
 - Deepika Kumari
-- Kumar Priyanshu                  
 - Swastika Jana
 
 Built as an internship project at Narula Institute of Technology (CSE-AIML), under the guidance of Rohit Prasad.
